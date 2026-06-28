@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KoinX – Tax Harvesting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <nav class="navbar">
+    <div class="logo">KoinX<span class="logo-star">✦</span></div>
+  </nav>
+
+  <div class="content">
+
+    <div class="page-title-row">
+      <h1 class="page-title">Tax Harvesting</h1>
+      <a href="#" class="how-link">How it works?</a>
+    </div>
+
+    <div class="disclaimer-box" id="disclaimerBox">
+      <div class="disclaimer-header" id="disclaimerToggle">
+        <span class="disc-icon">ℹ</span>
+        <span class="disc-label">Important Notes & Disclaimers</span>
+        <span class="disc-chevron" id="discChevron">▾</span>
+      </div>
+      <div class="disclaimer-body" id="disclaimerBody">
+        <ul>
+          <li>Tax-loss harvesting is currently not allowed under Indian tax regulations. Please consult your tax advisor before making any decisions.</li>
+          <li>Tax harvesting does not apply to derivatives or futures. These are handled separately as business income under tax rules.</li>
+          <li>Price and market value data is fetched from Coingecko, not from individual exchanges. As a result, values may slightly differ from the ones on your exchange.</li>
+          <li>Some countries do not have a short-term / long-term bifurcation. For now, we are calculating everything as long-term.</li>
+          <li>Only realised losses are considered for harvesting. Unrealised losses in held assets are not counted.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panels-row">
+
+      <div class="panel pre-panel">
+        <h3 class="panel-heading">Pre Harvesting</h3>
+        <table class="harvest-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Short-term</th>
+              <th>Long-term</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Profits</td><td>$ 1,540</td><td>$ 1,200</td></tr>
+            <tr><td>Losses</td><td>- $ 743</td><td>- $ 650</td></tr>
+            <tr><td>Net Capital Gains</td><td>$ 787</td><td>$ 550</td></tr>
+          </tbody>
+        </table>
+        <div class="realised-row">
+          <span class="realised-label">Realised Capital Gains:</span>
+          <span class="realised-val">$1,337</span>
+        </div>
+      </div>
+
+      <div class="panel after-panel">
+        <h3 class="panel-heading after-heading">After Harvesting</h3>
+        <table class="harvest-table after-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Short-term</th>
+              <th>Long-term</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Profits</td><td>$ 1,540</td><td>$ 1,200</td></tr>
+            <tr><td>Losses</td><td>- $ 2,343</td><td>- $ 3,650</td></tr>
+            <tr class="highlight-row"><td>Net Capital Gains</td><td>- $ 987</td><td>- $ 2,450</td></tr>
+          </tbody>
+        </table>
+        <div class="effective-row">
+          <span class="effective-label">Effective Capital Gains:</span>
+          <span class="effective-val">- $2,353</span>
+        </div>
+        <div class="save-strip">
+          <span>🎉</span>
+          <span>You are going to save upto <strong>$ 862</strong></span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="holdings-wrap">
+      <h3 class="holdings-heading">Holdings</h3>
+      <div class="table-scroll">
+        <table class="h-table">
+          <thead>
+            <tr>
+              <th class="col-cb"><input type="checkbox" id="selectAll" /></th>
+              <th class="col-asset">Asset</th>
+              <th class="col-hold">Holdings<br/><span class="th-sub">Current Market Rate</span></th>
+              <th>Total Current Value</th>
+              <th>Short-term</th>
+              <th>Long-Term</th>
+              <th>Amount to Sell</th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody">
+
+            <tr>
+              <td><input type="checkbox" /></td>
+              <td class="td-asset">
+                <img src="https://assets.coingecko.com/coins/images/1/small/bitcoin.png" class="coin-img" alt="BTC"/>
+                <div><div class="coin-name">Bitcoin</div><div class="coin-sym">BTC</div></div>
+              </td>
+              <td><div class="h-amt">0.63776 BTC</div><div class="h-rate">$ 86,320.15/BTC</div></td>
+              <td>$ 55,320.15</td>
+              <td><div class="val red">-$1,200</div><div class="val-sub">0.338 BTC</div></td>
+              <td><div class="val green">+$2,400</div><div class="val-sub">0.300 BTC</div></td>
+              <td class="td-dash">-</td>
+            </tr>
+
+            <tr class="row-checked">
+              <td><input type="checkbox" checked /></td>
+              <td class="td-asset">
+                <img src="https://assets.coingecko.com/coins/images/279/small/ethereum.png" class="coin-img" alt="ETH"/>
+                <div><div class="coin-name">Ethereum</div><div class="coin-sym">ETH</div></div>
+              </td>
+              <td><div class="h-amt">5.6736 ETH</div><div class="h-rate">$ 1,620.15/ETH</div></td>
+              <td>$ 9,324.21</td>
+              <td><div class="val green">$55,320.15</div><div class="val-sub">2.332 ETH</div></td>
+              <td><div class="val green">+$8,239.29</div><div class="val-sub">3.245 ETH</div></td>
+              <td class="td-sell">5.6736 ETH</td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" /></td>
+              <td class="td-asset">
+                <img src="https://assets.coingecko.com/coins/images/325/small/Tether.png" class="coin-img" alt="USDT"/>
+                <div><div class="coin-name">Tether</div><div class="coin-sym">USDT</div></div>
+              </td>
+              <td><div class="h-amt">3096.54 USDT</div><div class="h-rate">$ 1.15/USDT</div></td>
+              <td>$ 3,142.21</td>
+              <td><div class="val red">-$1,200</div><div class="val-sub">2011.23 USDT</div></td>
+              <td><div class="val green">+$2,400</div><div class="val-sub">902.47 USDT</div></td>
+              <td class="td-dash">-</td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" /></td>
+              <td class="td-asset">
+                <img src="https://assets.coingecko.com/coins/images/4713/small/polygon.png" class="coin-img" alt="MATIC"/>
+                <div><div class="coin-name">Polygon</div><div class="coin-sym">MATIC</div></div>
+              </td>
+              <td><div class="h-amt">2210 MATIC</div><div class="h-rate">$ 2.31/MATIC</div></td>
+              <td>$ 4,672.12</td>
+              <td><div class="val red">-$1,200</div><div class="val-sub">892 MATIC</div></td>
+              <td><div class="val green">+$2,400</div><div class="val-sub">1402 MATIC</div></td>
+              <td class="td-dash">-</td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" /></td>
+              <td class="td-asset">
+                <img src="https://assets.coingecko.com/coins/images/279/small/ethereum.png" class="coin-img" alt="ETH"/>
+                <div><div class="coin-name">Ethereum</div><div class="coin-sym">ETH</div></div>
+              </td>
+              <td><div class="h-amt">5.6736 ETH</div><div class="h-rate">$ 1,620.15/ETH</div></td>
+              <td>$ 9,324.21</td>
+              <td><div class="val green">$55,320.15</div><div class="val-sub">2.332 ETH</div></td>
+              <td><div class="val green">+$8,239.29</div><div class="val-sub">3.245 ETH</div></td>
+              <td class="td-dash">-</td>
+            </tr>
+
+            <tr>
+              <td><input type="checkbox" /></td>
+              <td class="td-asset">
+                <img src="https://assets.coingecko.com/coins/images/325/small/Tether.png" class="coin-img" alt="USDT"/>
+                <div><div class="coin-name">Tether</div><div class="coin-sym">USDT</div></div>
+              </td>
+              <td><div class="h-amt">3096.54 USDT</div><div class="h-rate">$ 1.15/USDT</div></td>
+              <td>$ 3,142.21</td>
+              <td><div class="val red">-$1,200</div><div class="val-sub">2011.23 USDT</div></td>
+              <td><div class="val green">+$2,400</div><div class="val-sub">902.47 USDT</div></td>
+              <td class="td-dash">-</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <a href="#" class="view-all-link">View all</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
